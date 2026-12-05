@@ -24,7 +24,6 @@
       text-align: center;
       padding: 24px;
       z-index: 999;
-      transition: opacity 0.6s ease;
     }
     .cover-tag {
       background: rgba(192, 132, 252, 0.2);
@@ -66,12 +65,26 @@
       transition: transform 0.2s ease;
     }
     .btn-open:active, .btn-surprise:active { transform: scale(0.96); }
+    .music-btn {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(192, 132, 252, 0.45);
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      z-index: 900;
+      display: none;
+    }
     #mainContent {
       display: none;
       max-width: 700px;
       width: 100%;
       margin: 0 auto;
-      padding: 48px 20px 60px;
+      padding: 56px 20px 60px;
       text-align: center;
     }
     .badge {
@@ -181,6 +194,9 @@
 </head>
 <body>
 
+  <audio id="bgMusic" src="musica.mp3" loop preload="auto"></audio>
+  <button type="button" class="music-btn" id="musicToggle">⏸ Pausar música</button>
+
   <div id="coverScreen">
     <div class="cover-tag">26 de Dezembro • Especial</div>
     <div class="cover-title">Para: Ayumi</div>
@@ -219,6 +235,9 @@
         Você se tornou uma grande amiga, alguém em quem eu confio e admiro demais pelo seu jeito verdadeiro e especial de ser. No seu aniversário, desejo que a vida te devolva em dobro toda a alegria que você espalha por onde passa.
       </p>
       <p>
+        Também quero aproveitar este momento para te pedir desculpas, de coração, por aquela vez em que eu errei com você. Você sabe bem do que estou falando, e eu sou muito grato por termos seguido em frente e pelo valor que você tem na minha vida.
+      </p>
+      <p>
         Mas, antes de fechar essa página, tem uma coisa que eu venho guardando aqui dentro e precisava te dizer...
       </p>
     </div>
@@ -239,6 +258,9 @@
   </div>
 
   <script>
+    var audio = document.getElementById('bgMusic');
+    var musicBtn = document.getElementById('musicToggle');
+
     function soltarConfetes() {
       var cores = ['#60a5fa', '#c084fc', '#f472b6', '#3b82f6', '#ec4899'];
       for (var i = 0; i < 65; i++) {
@@ -255,7 +277,21 @@
     document.getElementById('btnOpen').addEventListener('click', function() {
       document.getElementById('coverScreen').style.display = 'none';
       document.getElementById('mainContent').style.display = 'block';
+      musicBtn.style.display = 'block';
       soltarConfetes();
+      audio.play().catch(function() {
+        musicBtn.textContent = '▶ Tocar música';
+      });
+    });
+
+    musicBtn.addEventListener('click', function() {
+      if (audio.paused) {
+        audio.play();
+        musicBtn.textContent = '⏸ Pausar música';
+      } else {
+        audio.pause();
+        musicBtn.textContent = '▶ Tocar música';
+      }
     });
 
     document.getElementById('revealBtn').addEventListener('click', function() {
