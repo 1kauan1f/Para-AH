@@ -21,7 +21,7 @@
       overflow-x: hidden;
     }
 
-    /* ================= TELA DE CAPA ================= */
+    /* TELA DE CAPA */
     #coverScreen {
       position: fixed;
       inset: 0;
@@ -90,7 +90,7 @@
       box-shadow: 0 14px 36px rgba(236, 72, 153, 0.65);
     }
 
-    /* ================= CONTEÚDO PRINCIPAL ================= */
+    /* CONTEUDO PRINCIPAL */
     #mainContent {
       display: none;
       max-width: 720px;
@@ -284,17 +284,15 @@
 </head>
 <body>
 
-  <!-- TELA DE CAPA -->
   <div id="coverScreen">
     <div class="cover-tag">26 de Dezembro • Especial</div>
     <div class="cover-title">Para: Ayumi</div>
     <p class="cover-text">
       Preparei um pequeno presente digital para celebrar o seu dia e tudo o que você representa para mim.
     </p>
-    <button class="btn-open" onclick="abrirPresente()">Abrir presente ✨</button>
+    <button type="button" class="btn-open" onclick="abrirPresente()">Abrir presente ✨</button>
   </div>
 
-  <!-- CONTEÚDO PRINCIPAL -->
   <div id="mainContent">
     <div class="badge">26 DE DEZEMBRO</div>
     <h1>Feliz Aniversário, Ayumi!</h1>
@@ -329,7 +327,7 @@
       </p>
     </div>
 
-    <button class="btn-surprise" id="revealBtn" onclick="revelarSurpresa()">
+    <button type="button" class="btn-surprise" id="revealBtn" onclick="revelarSurpresa()">
       Clique aqui para ver uma última coisa 💙💜🩷
     </button>
 
@@ -345,21 +343,24 @@
   </div>
 
   <script>
-    const coresFavoritas = ['#60a5fa', '#c084fc', '#f472b6', '#3b82f6', '#ec4899'];
+    var coresFavoritas = ['#60a5fa', '#c084fc', '#f472b6', '#3b82f6', '#ec4899'];
 
     function abrirPresente() {
-      const cover = document.getElementById('coverScreen');
-      const main = document.getElementById('mainContent');
+      var cover = document.getElementById('coverScreen');
+      var main = document.getElementById('mainContent');
 
       cover.classList.add('hidden');
 
-      setTimeout(() => {
+      setTimeout(function() {
         cover.style.display = 'none';
         main.style.display = 'block';
-        setTimeout(() => {
+        setTimeout(function() {
           main.classList.add('visible');
         }, 50);
 
-        confetti({
-          particleCount: 90,
-          spread: 75,
+        if (typeof confetti === 'function') {
+          confetti({
+            particleCount: 90,
+            spread: 75,
+            colors: coresFavoritas,
+            
