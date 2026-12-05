@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para Ayumi ✨</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <script src="https://jsdelivr.net"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #0d1326 0%, #1d1136 50%, #2b0f2c 100%);
+      color: #ffffff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ================= TELA DE CAPA ================= */
+    #coverScreen {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at top right, #1e2a5e 0%, #1a0f30 50%, #0b0817 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 24px;
+      z-index: 999;
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    #coverScreen.hidden {
+      opacity: 0;
+      transform: scale(1.05);
+      pointer-events: none;
+    }
+
+    .cover-tag {
+      background: linear-gradient(90deg, rgba(96, 165, 250, 0.2), rgba(244, 114, 182, 0.2));
+      border: 1px solid rgba(192, 132, 252, 0.5);
+      color: #e9d5ff;
+      padding: 8px 20px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .cover-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: 4.2rem;
+      background: linear-gradient(90deg, #60a5fa, #c084fc, #f472b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 14px;
+    }
+
+    .cover-text {
+      color: #cbd5e1;
+      font-size: 1.05rem;
+      max-width: 440px;
+      line-height: 1.6;
+      margin-bottom: 34px;
+    }
+
+    .btn-open {
+      background: linear-gradient(135deg, #3b82f6, #9333ea, #ec4899);
+      color: #ffffff;
+      border: none;
+      padding: 16px 40px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(147, 51, 234, 0.5);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .btn-open:hover {
+      transform: translateY(-3px) scale(1.04);
+      box-shadow: 0 14px 36px rgba(236, 72, 153, 0.65);
+    }
+
+    /* ================= CONTEÚDO PRINCIPAL ================= */
+    #mainContent {
+      display: none;
+      max-width: 720px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 48px 20px 60px;
+      text-align: center;
+      opacity: 0;
+      transition: opacity 0.9s ease;
+    }
+
+    #mainContent.visible {
+      display: block;
+      opacity: 1;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(96, 165, 250, 0.15);
+      border: 1px solid rgba(192, 132, 252, 0.45);
+      color: #93c5fd;
+      padding: 6px 18px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+      letter-spacing: 1px;
+    }
+
+    h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 3.9rem;
+      background: linear-gradient(90deg, #60a5fa, #c084fc, #f472b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      font-size: 1.08rem;
+      color: #dbeafe;
+      margin-bottom: 36px;
+      line-height: 1.6;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-bottom: 36px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(192, 132, 252, 0.25);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 26px 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card h3 {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #f472b6;
+      margin-bottom: 10px;
+    }
+
+    .card-highlight {
+      font-size: 1.75rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, #93c5fd, #e9d5ff, #fbcfe8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+
+    .card-label {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+    }
+
+    .message-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(96, 165, 250, 0.3);
+      border-radius: 24px;
+      padding: 32px 26px;
+      margin-bottom: 40px;
+      text-align: left;
+      line-height: 1.8;
+      color: #f1f5f9;
+      font-size: 1.02rem;
+    }
+
+    .message-box p {
+      margin-bottom: 16px;
+    }
+
+    .message-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .btn-surprise {
+      background: linear-gradient(135deg, #3b82f6, #9333ea, #ec4899);
+      color: #ffffff;
+      border: none;
+      padding: 16px 36px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(147, 51, 234, 0.45);
+      transition: all 0.3s ease;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .btn-surprise:hover {
+      transform: scale(1.05);
+      box-shadow: 0 12px 32px rgba(236, 72, 153, 0.65);
+    }
+
+    .proposal-box {
+      display: none;
+      margin-top: 36px;
+      background: linear-gradient(145deg, rgba(59, 130, 246, 0.16), rgba(147, 51, 234, 0.2), rgba(236, 72, 153, 0.18));
+      border: 2px solid #c084fc;
+      border-radius: 24px;
+      padding: 36px 24px;
+      animation: fadeInScale 0.7s ease forwards;
+      box-shadow: 0 0 40px rgba(192, 132, 252, 0.3);
+    }
+
+    .proposal-box h2 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.9rem;
+      background: linear-gradient(90deg, #93c5fd, #e9d5ff, #f9a8d4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 14px;
+    }
+
+    .proposal-box p {
+      font-size: 1.12rem;
+      color: #ffffff;
+      line-height: 1.7;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .question-highlight {
+      margin-top: 22px;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #f472b6;
+      letter-spacing: 0.5px;
+    }
+
+    @keyframes fadeInScale {
+      from {
+        opacity: 0;
+        transform: scale(0.92) translateY(15px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .cover-title {
+        font-size: 3.3rem;
+      }
+      h1 {
+        font-size: 3rem;
+      }
+      .proposal-box h2 {
+        font-size: 2.3rem;
+      }
+      .question-highlight {
+        font-size: 1.22rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TELA DE CAPA -->
+  <div id="coverScreen">
+    <div class="cover-tag">26 de Dezembro • Especial</div>
+    <div class="cover-title">Para: Ayumi</div>
+    <p class="cover-text">
+      Preparei um pequeno presente digital para celebrar o seu dia e tudo o que você representa para mim.
+    </p>
+    <button class="btn-open" onclick="abrirPresente()">Abrir presente ✨</button>
+  </div>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <div id="mainContent">
+    <div class="badge">26 DE DEZEMBRO</div>
+    <h1>Feliz Aniversário, Ayumi!</h1>
+    <p class="subtitle">
+      Hoje é o dia de celebrar a pessoa incrível que você é e toda a luz que você trouxe para a minha vida.
+    </p>
+
+    <div class="cards-grid">
+      <div class="card">
+        <h3>Seu Grande Dia</h3>
+        <div class="card-highlight">Parabéns! 🎉</div>
+        <div class="card-label">Celebrando a sua vida hoje</div>
+      </div>
+
+      <div class="card">
+        <h3>Nossa História</h3>
+        <div class="card-highlight" id="daysTogether">144 dias</div>
+        <div class="card-label">desde 04 de agosto de 2026</div>
+      </div>
+    </div>
+
+    <div class="message-box">
+      <p>Oi, <strong>Ayumi</strong>!</p>
+      <p>
+        Desde o dia <strong>4 de agosto</strong>, quando a gente se conheceu, cada conversa, cada risada e cada momento ao seu lado foi tornando os meus dias muito mais leves e felizes.
+      </p>
+      <p>
+        Você se tornou uma grande amiga, alguém em quem eu confio e admiro demais pelo seu jeito verdadeiro e especial de ser. No seu aniversário, desejo que a vida te devolva em dobro toda a alegria que você espalha por onde passa.
+      </p>
+      <p>
+        Mas, antes de fechar essa página, tem uma coisa que eu venho guardando aqui dentro e precisava te dizer...
+      </p>
+    </div>
+
+    <button class="btn-surprise" id="revealBtn" onclick="revelarSurpresa()">
+      Clique aqui para ver uma última coisa 💙💜🩷
+    </button>
+
+    <div class="proposal-box" id="proposalBox">
+      <h2>De amizade para algo mais...</h2>
+      <p>
+        Com o passar desses meses, percebi que a minha admiração e carinho por você cresceram muito além da amizade. Você é a pessoa com quem eu quero compartilhar todos os meus próximos dias.
+      </p>
+      <div class="question-highlight">
+        Ayumi, você aceita namorar comigo?
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const coresFavoritas = ['#60a5fa', '#c084fc', '#f472b6', '#3b82f6', '#ec4899'];
+
+    function abrirPresente() {
+      const cover = document.getElementById('coverScreen');
+      const main = document.getElementById('mainContent');
+
+      cover.classList.add('hidden');
+
+      setTimeout(() => {
+        cover.style.display = 'none';
+        main.style.display = 'block';
+        setTimeout(() => {
+          main.classList.add('visible');
+        }, 50);
+
+        confetti({
+          particleCount: 90,
+          spread: 75,
