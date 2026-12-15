@@ -52,7 +52,7 @@
       line-height: 1.6;
       margin-bottom: 34px;
     }
-    .btn-open, .btn-surprise {
+    .btn-open {
       background: linear-gradient(135deg, #3b82f6, #9333ea, #ec4899);
       color: #ffffff;
       border: none;
@@ -64,7 +64,7 @@
       box-shadow: 0 10px 30px rgba(147, 51, 234, 0.5);
       transition: transform 0.2s ease;
     }
-    .btn-open:active, .btn-surprise:active { transform: scale(0.96); }
+    .btn-open:active { transform: scale(0.96); }
     .music-btn {
       position: fixed;
       top: 16px;
@@ -152,32 +152,6 @@
     }
     .message-box p { margin-bottom: 14px; }
     .message-box p:last-child { margin-bottom: 0; }
-    .proposal-box {
-      display: none;
-      margin-top: 34px;
-      background: linear-gradient(145deg, rgba(59, 130, 246, 0.2), rgba(147, 51, 234, 0.25), rgba(236, 72, 153, 0.2));
-      border: 2px solid #c084fc;
-      border-radius: 24px;
-      padding: 34px 22px;
-    }
-    .proposal-box h2 {
-      font-family: Georgia, serif;
-      font-style: italic;
-      font-size: 2.2rem;
-      color: #e9d5ff;
-      margin-bottom: 14px;
-    }
-    .proposal-box p {
-      font-size: 1.1rem;
-      color: #ffffff;
-      line-height: 1.65;
-    }
-    .question-highlight {
-      margin-top: 20px;
-      font-size: 1.4rem;
-      font-weight: 700;
-      color: #f472b6;
-    }
     .confetti-piece {
       position: fixed;
       width: 10px;
@@ -237,23 +211,6 @@
       <p>
         Também quero aproveitar este momento para te pedir desculpas, de coração, por aquela vez em que eu errei com você. Você sabe bem do que estou falando, e eu sou muito grato por termos seguido em frente e pelo valor que você tem na minha vida.
       </p>
-      <p>
-        Mas, antes de fechar essa página, tem uma coisa que eu venho guardando aqui dentro e precisava te dizer...
-      </p>
-    </div>
-
-    <button type="button" class="btn-surprise" id="revealBtn">
-      Clique aqui para ver uma última coisa 💙💜🩷
-    </button>
-
-    <div class="proposal-box" id="proposalBox">
-      <h2>De amizade para algo mais...</h2>
-      <p>
-        Com o passar desses meses, percebi que a minha admiração e carinho por você cresceram muito além da amizade. Você é a pessoa com quem eu quero compartilhar todos os meus próximos dias.
-      </p>
-      <div class="question-highlight">
-        Ayumi, você aceita namorar comigo?
-      </div>
     </div>
   </div>
 
@@ -292,14 +249,6 @@
         audio.pause();
         musicBtn.textContent = '▶ Tocar música';
       }
-    });
-
-    document.getElementById('revealBtn').addEventListener('click', function() {
-      this.style.display = 'none';
-      var box = document.getElementById('proposalBox');
-      box.style.display = 'block';
-      soltarConfetes();
-      box.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
   </script>
 </body>
